@@ -1,15 +1,13 @@
-from fastapi import FastAPI
+FROM python:3.11-slim
 
-app = FastAPI(
-    title="AgroGenius AI",
-    description="Smart Agriculture Platform",
-    version="1.0.0"
-)
+WORKDIR /app
 
-@app.get("/")
-def home():
-    return {"message": "Welcome to AgroGenius AI"}
+COPY requirements.txt .
 
-@app.get("/api/health")
-def health():
-    return {"status": "healthy"}
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "App.main:app", "--host", "0.0.0.0", "--port", "8000"]
